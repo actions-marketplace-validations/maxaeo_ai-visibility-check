@@ -1,0 +1,42 @@
+# Copy to .github/workflows/ai-visibility.yml in your repository.
+name: AI visibility check
+
+on:
+  schedule:
+    - cron: '0 8 * * 1' # every Monday 08:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write # only needed for create-issue
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask AI search engines about our brand
+        id: aivc
+        uses: maxaeo/ai-visibility-check@v1
+        with:
+          api-key: ${{ secrets.MAXAEO_API_KEY }}
+          brand: Acme
+          brand-aliases: Acme CRM
+          domain: acme.com
+          competitors: |
+            Globex
+            Initech|Initech Software
+          questions: |
+            What is the best CRM for a small team?
+            Which CRM tools work well with Slack?
+          platforms: chatgpt,perplexity,gemini,google-ai-mode
+          # 2 questions x 4 platforms x 3 credits = 24 credits at most
+          max-credits: 30
+          create-issue: true
+
+      - name: Keep the raw results
+        if: always() && steps.aivc.outputs.results-file != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: ai-visibility-results
+          path: ${{ steps.aivc.outputs.results-file }}
+          if-no-files-found: ignore

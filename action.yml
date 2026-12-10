@@ -1,0 +1,80 @@
+name: MaxAEO AI Visibility Check
+description: Check if ChatGPT, Perplexity, Gemini and Google AI Mode mention your brand and cite your site, using the MaxAEO Developer API.
+author: MaxAEO
+branding:
+  icon: search
+  color: purple
+
+inputs:
+  api-key:
+    description: MaxAEO Developer API key (starts with gdev_). Store it as a secret, for example secrets.MAXAEO_API_KEY.
+    required: true
+  brand:
+    description: Your brand name, as people would write it.
+    required: true
+  brand-aliases:
+    description: Other spellings of your brand, comma or newline separated. Matching is case-insensitive.
+    required: false
+    default: ''
+  domain:
+    description: Your site domain, for example example.com. Subdomains also match. Comma separated for several.
+    required: false
+    default: ''
+  competitors:
+    description: Competitor names, comma or newline separated. Add aliases with "|", for example "Acme|Acme Inc".
+    required: false
+    default: ''
+  questions:
+    description: Questions to ask, one per line. Lines starting with # are ignored.
+    required: false
+    default: ''
+  questions-file:
+    description: Path to a file with questions, one per line (.txt) or a JSON array of strings (.json). Relative to the workspace.
+    required: false
+    default: ''
+  platforms:
+    description: AI platform ids, comma separated. The full list comes from the API.
+    required: false
+    default: chatgpt,perplexity,gemini,google-ai-mode
+  max-credits:
+    description: Stop before submitting anything if the estimated cost (questions x platforms x price) is above this.
+    required: false
+    default: '60'
+  timeout-minutes:
+    description: How long to wait for answers. Tasks not finished by then are reported as timed out.
+    required: false
+    default: '20'
+  fail-below:
+    description: Fail the job if the mention rate (percent of answers that mention the brand) is below this number. Empty means never fail on rate.
+    required: false
+    default: ''
+  create-issue:
+    description: Open or update one GitHub issue with the report. Needs "permissions issues write".
+    required: false
+    default: 'false'
+  issue-title:
+    description: Title of the issue. Defaults to "AI visibility report <brand>".
+    required: false
+    default: ''
+  github-token:
+    description: Token used to create the issue.
+    required: false
+    default: ${{ github.token }}
+  results-file:
+    description: Where to write the JSON results, relative to the workspace.
+    required: false
+    default: ai-visibility-results.json
+  base-url:
+    description: API base URL. Accounts on maxaeo.cn use https://maxaeo.cn/geoapi/geodata/developer
+    required: false
+    default: https://maxaeo.ai/geoapi/geodata/developer
+
+outputs:
+  mention-rate:
+    description: Percent of received answers that mention the brand, for example 42.9. Empty if no answers were received.
+  results-file:
+    description: Absolute path of the JSON results file.
+
+runs:
+  using: node24
+  main: src/index.mjs
