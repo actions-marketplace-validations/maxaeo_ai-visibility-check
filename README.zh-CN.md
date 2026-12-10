@@ -1,6 +1,6 @@
 # MaxAEO AI Visibility Check（AI 搜索品牌曝光检测）
 
-在 GitHub 工作流里定期检查：ChatGPT、Perplexity、Gemini、豆包、DeepSeek 等 AI 搜索回答你的用户问题时，有没有提到你的品牌。
+在 GitHub 工作流里定期检查：豆包、腾讯元宝、千问、ChatGPT、Perplexity 等 AI 搜索回答你的用户问题时，有没有提到你的品牌。
 
 [English](README.md)
 
@@ -38,7 +38,7 @@ jobs:
           domain: example.com
           questions: |
             小团队用什么 CRM 比较好？
-          platforms: doubao,deepseek,yuanbao,qianwen
+          platforms: doubao,yuanbao,qianwen
           # 国内账号加上这一行
           base-url: https://maxaeo.cn/geoapi/geodata/developer
 ```

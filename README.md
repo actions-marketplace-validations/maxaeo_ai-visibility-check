@@ -71,7 +71,7 @@ A fuller example with competitors, an issue and an artifact upload is in [exampl
 | `issue-title` | no | `AI visibility report: <brand>` | Issue title. |
 | `github-token` | no | `${{ github.token }}` | Token used for the issue. |
 | `results-file` | no | `ai-visibility-results.json` | Where to write the JSON results. |
-| `base-url` | no | `https://maxaeo.ai/geoapi/geodata/developer` | API base URL. If your account is on maxaeo.cn, use `https://maxaeo.cn/geoapi/geodata/developer`. |
+| `base-url` | no | `https://maxaeo.ai/geoapi/geodata/developer` | API base URL. Keep the default. |
 
 ## Outputs
 

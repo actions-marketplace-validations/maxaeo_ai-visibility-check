@@ -65,7 +65,7 @@ inputs:
     required: false
     default: ai-visibility-results.json
   base-url:
-    description: API base URL. Accounts on maxaeo.cn use https://maxaeo.cn/geoapi/geodata/developer
+    description: API base URL. Keep the default.
     required: false
     default: https://maxaeo.ai/geoapi/geodata/developer
 
